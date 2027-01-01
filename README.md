@@ -59,4 +59,4 @@ curl -fsSL https://raw.githubusercontent.com/zabuton-app/packages/main/zabuton-a
 - The [Update indexes](.github/workflows/update-indexes.yml) workflow runs every hour and can be run by hand. When an app's latest stable release has a package an index does not list, [`build-apt-index.sh`](scripts/build-apt-index.sh) or [`build-rpm-repodata.sh`](scripts/build-rpm-repodata.sh) downloads it, checks it against the digest GitHub recorded, rebuilds and signs the index, and replaces the assets. Only the latest version of each app is listed, and pre-releases are skipped. To add an app, add its repository name to `APPS` in the workflow.
 - The RPM metadata is signed (`repo_gpgcheck=1`) and holds each package's checksum, so the packages themselves are not signed (`gpgcheck=0`).
 - A new version reaches the repositories up to an hour after it is published. Right after the assets are replaced, GitHub may serve the old files for a minute or two.
-- The secret key is the `APT_SIGNING_KEY` secret.
+- The secret key is the `APT_SIGNING_KEY` secret of the `index-signing` environment, which only `main` can use. The workflow therefore fails when it is run on another branch.

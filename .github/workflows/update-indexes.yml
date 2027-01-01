@@ -20,6 +20,10 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    # Holds APT_SIGNING_KEY, and only main can use it (#3).
+    environment:
+      name: index-signing
+      deployment: false
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
